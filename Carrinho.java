@@ -38,6 +38,4 @@ public class Carrinho {
         }
         return valorTotal;
     }
-
-
 }

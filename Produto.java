@@ -1,11 +1,18 @@
 import java.util.Objects;
+import java.util.Scanner;
 
 public class Produto {
     private String nome;
     private double preco;
 
     public Produto(String nome, double preco) {
-        this.nome = nome;
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("Nome do produto não pode ser vazio");
+        }
+        if (preco <= 0) {
+            throw new IllegalArgumentException("Preço deve ser maior que zero");
+        }
+        this.nome = nome.trim();
         this.preco = preco;
     }
 
